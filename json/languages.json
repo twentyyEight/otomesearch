@@ -1,0 +1,134 @@
+﻿[
+    {
+        "id":  "ar",
+        "label":  "Arabic"
+    },
+    {
+        "id":  "ca",
+        "label":  "Catalan"
+    },
+    {
+        "id":  "zh-Hans",
+        "label":  "Chinese (simplified)"
+    },
+    {
+        "id":  "zh-Hant",
+        "label":  "Chinese (traditional)"
+    },
+    {
+        "id":  "cs",
+        "label":  "Czech"
+    },
+    {
+        "id":  "nl",
+        "label":  "Dutch"
+    },
+    {
+        "id":  "en",
+        "label":  "English"
+    },
+    {
+        "id":  "fi",
+        "label":  "Finnish"
+    },
+    {
+        "id":  "fr",
+        "label":  "French"
+    },
+    {
+        "id":  "de",
+        "label":  "German"
+    },
+    {
+        "id":  "hi",
+        "label":  "Hindi"
+    },
+    {
+        "id":  "hu",
+        "label":  "Hungarian"
+    },
+    {
+        "id":  "id",
+        "label":  "Indonesian"
+    },
+    {
+        "id":  "it",
+        "label":  "Italian"
+    },
+    {
+        "id":  "ja",
+        "label":  "Japanese"
+    },
+    {
+        "id":  "ko",
+        "label":  "Korean"
+    },
+    {
+        "id":  "la",
+        "label":  "Latin"
+    },
+    {
+        "id":  "mk",
+        "label":  "Macedonian"
+    },
+    {
+        "id":  "ms",
+        "label":  "Malay"
+    },
+    {
+        "id":  "no",
+        "label":  "Norwegian"
+    },
+    {
+        "id":  "fa",
+        "label":  "Persian"
+    },
+    {
+        "id":  "pl",
+        "label":  "Polish"
+    },
+    {
+        "id":  "pt-br",
+        "label":  "Portuguese (Brazil)"
+    },
+    {
+        "id":  "pt-pt",
+        "label":  "Portuguese (Portugal)"
+    },
+    {
+        "id":  "ro",
+        "label":  "Romanian"
+    },
+    {
+        "id":  "ru",
+        "label":  "Russian"
+    },
+    {
+        "id":  "es",
+        "label":  "Spanish"
+    },
+    {
+        "id":  "sv",
+        "label":  "Swedish"
+    },
+    {
+        "id":  "ta",
+        "label":  "Tagalog"
+    },
+    {
+        "id":  "th",
+        "label":  "Thai"
+    },
+    {
+        "id":  "tr",
+        "label":  "Turkish"
+    },
+    {
+        "id":  "uk",
+        "label":  "Ukrainian"
+    },
+    {
+        "id":  "vi",
+        "label":  "Vietnamese"
+    }
+]

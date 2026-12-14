@@ -1,0 +1,114 @@
+﻿[
+    {
+        "id":  "win",
+        "label":  "Windows"
+    },
+    {
+        "id":  "lin",
+        "label":  "Linux"
+    },
+    {
+        "id":  "mac",
+        "label":  "Mac OS"
+    },
+    {
+        "id":  "web",
+        "label":  "Website"
+    },
+    {
+        "id":  "ios",
+        "label":  "Apple iProduct"
+    },
+    {
+        "id":  "and",
+        "label":  "Android"
+    },
+    {
+        "id":  "drc",
+        "label":  "Dreamcast"
+    },
+    {
+        "id":  "sfc",
+        "label":  "Super Famicom"
+    },
+    {
+        "id":  "gba",
+        "label":  "Game Boy Advance"
+    },
+    {
+        "id":  "gbc",
+        "label":  "Game Boy Color"
+    },
+    {
+        "id":  "nds",
+        "label":  "Nintendo DS"
+    },
+    {
+        "id":  "swi",
+        "label":  "Nintendo Switch"
+    },
+    {
+        "id":  "sw2",
+        "label":  "Nintendo Switch 2"
+    },
+    {
+        "id":  "wii",
+        "label":  "Nintendo Wii"
+    },
+    {
+        "id":  "n3d",
+        "label":  "Nintendo 3DS"
+    },
+    {
+        "id":  "pcf",
+        "label":  "PC-FX"
+    },
+    {
+        "id":  "psp",
+        "label":  "PlayStation Portable"
+    },
+    {
+        "id":  "ps1",
+        "label":  "PlayStation 1"
+    },
+    {
+        "id":  "ps2",
+        "label":  "PlayStation 2"
+    },
+    {
+        "id":  "ps3",
+        "label":  "PlayStation 3"
+    },
+    {
+        "id":  "ps4",
+        "label":  "PlayStation 4"
+    },
+    {
+        "id":  "ps5",
+        "label":  "PlayStation 5"
+    },
+    {
+        "id":  "psv",
+        "label":  "PlayStation Vita"
+    },
+    {
+        "id":  "sat",
+        "label":  "Sega Saturn"
+    },
+    {
+        "id":  "xbo",
+        "label":  "Xbox One"
+    },
+    {
+        "id":  "xxs",
+        "label":  "Xbox X/S"
+    },
+    {
+        "id":  "mob",
+        "label":  "Other (mobile)"
+    },
+    {
+        "id":  "oth",
+        "label":  "Other"
+    }
+]

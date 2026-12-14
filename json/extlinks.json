@@ -1,0 +1,182 @@
+﻿[
+    {
+        "label":  "Game Jolt",
+        "name":  "gamejolt",
+        "url_format":  "https://gamejolt.com/games/vn/%d"
+    },
+    {
+        "label":  "Toranoana",
+        "name":  "toranoana",
+        "url_format":  "https://ec.toranoana.shop/tora/ec/item/%012d/"
+    },
+    {
+        "label":  "NovelGame",
+        "name":  "novelgam",
+        "url_format":  "https://novelgame.jp/games/show/%d"
+    },
+    {
+        "label":  "PlayStation Store (HK)",
+        "name":  "playstation_hk",
+        "url_format":  "https://store.playstation.com/en-hk/product/%s"
+    },
+    {
+        "label":  "J-List",
+        "name":  "jlist",
+        "url_format":  "https://jlist.com/shop/product/%s"
+    },
+    {
+        "label":  "JAST Store",
+        "name":  "jastusa",
+        "url_format":  "https://jaststore.com/games/%s/%s"
+    },
+    {
+        "label":  "Patreon",
+        "name":  "patreon",
+        "url_format":  "https://www.patreon.com/%s"
+    },
+    {
+        "label":  "Steam",
+        "name":  "steam",
+        "url_format":  "https://store.steampowered.com/app/%d/"
+    },
+    {
+        "label":  "Denpasoft",
+        "name":  "denpa",
+        "url_format":  "https://denpasoft.com/product/%s/"
+    },
+    {
+        "label":  "Freegame Mugen",
+        "name":  "freegame",
+        "url_format":  "https://freegame-mugen.jp/%s.html"
+    },
+    {
+        "label":  "Itch.io",
+        "name":  "itch",
+        "url_format":  "https://%s.itch.io/%s"
+    },
+    {
+        "label":  "ErogameScape",
+        "name":  "egs",
+        "url_format":  "https://erogamescape.dyndns.org/~ap2/ero/toukei_kaiseki/game.php?game=%d"
+    },
+    {
+        "label":  "PlayStation Store (NA)",
+        "name":  "playstation_na",
+        "url_format":  "https://store.playstation.com/en-us/product/%s"
+    },
+    {
+        "label":  "PlayStation Store (EU)",
+        "name":  "playstation_eu",
+        "url_format":  "https://store.playstation.com/en-gb/product/%s"
+    },
+    {
+        "label":  "DMM",
+        "name":  "dmm",
+        "url_format":  "https://%s"
+    },
+    {
+        "label":  "Google Play",
+        "name":  "googplay",
+        "url_format":  "https://play.google.com/store/apps/details?id=%s"
+    },
+    {
+        "label":  "Melonbooks.co.jp",
+        "name":  "melonjp",
+        "url_format":  "https://www.melonbooks.co.jp/detail/detail.php?product_id=%d"
+    },
+    {
+        "label":  "Nintendo (JP)",
+        "name":  "nintendo_jp",
+        "url_format":  "https://store-jp.nintendo.com/item/software/D%d"
+    },
+    {
+        "label":  "Nutaku",
+        "name":  "nutaku",
+        "url_format":  "https://www.nutaku.net/games/%s/"
+    },
+    {
+        "label":  "PlayAsia",
+        "name":  "playasia",
+        "url_format":  "https://www.play-asia.com/13/70%s"
+    },
+    {
+        "label":  "App Store",
+        "name":  "appstore",
+        "url_format":  "https://apps.apple.com/app/id%d"
+    },
+    {
+        "label":  "DLsite",
+        "name":  "dlsite",
+        "url_format":  "https://www.dlsite.com/%s/work/=/product_id/%s.html"
+    },
+    {
+        "label":  "Patreon post",
+        "name":  "patreonp",
+        "url_format":  "https://www.patreon.com/posts/%d"
+    },
+    {
+        "label":  "Melonbooks.com",
+        "name":  "melon",
+        "url_format":  "https://www.melonbooks.com/index.php?main_page=product_info\u0026products_id=IT%010d"
+    },
+    {
+        "label":  "Freem!",
+        "name":  "freem",
+        "url_format":  "https://www.freem.ne.jp/win/game/%d"
+    },
+    {
+        "label":  "DL.Getchu",
+        "name":  "getchudl",
+        "url_format":  "http://dl.getchu.com/i/item%d"
+    },
+    {
+        "label":  "Getchu",
+        "name":  "getchu",
+        "url_format":  "http://www.getchu.com/item/%d"
+    },
+    {
+        "label":  "Animate Games",
+        "name":  "animateg",
+        "url_format":  "https://www.animategames.jp/home/detail/%d"
+    },
+    {
+        "label":  "Digiket",
+        "name":  "digiket",
+        "url_format":  "https://www.digiket.com/work/show/_data/ID=ITM%07d/"
+    },
+    {
+        "label":  "Nintendo (HK)",
+        "name":  "nintendo_hk",
+        "url_format":  "https://store.nintendo.com.hk/%d"
+    },
+    {
+        "label":  "MangaGamer",
+        "name":  "mg",
+        "url_format":  "https://www.mangagamer.com/r18/detail.php?product_code=%d"
+    },
+    {
+        "label":  "Nintendo",
+        "name":  "nintendo",
+        "url_format":  "https://www.nintendo.com/store/products/%s/"
+    },
+    {
+        "label":  "Gyutto",
+        "name":  "gyutto",
+        "url_format":  "https://gyutto.com/i/item%d"
+    },
+    {
+        "label":  "PlayStation Store (JP)",
+        "name":  "playstation_jp",
+        "url_format":  "https://store.playstation.com/ja-jp/product/%s"
+    },
+    {
+        "label":  "GOG",
+        "name":  "gog",
+        "url_format":  "https://www.gog.com/en/game/%s"
+    },
+    {
+        "label":  "BOOTH",
+        "name":  "booth",
+        "url_format":  "https://booth.pm/en/items/%d"
+    }
+]
