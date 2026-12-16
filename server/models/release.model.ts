@@ -2,10 +2,7 @@ import mongoose from 'mongoose';
 
 const releaseSchema = new mongoose.Schema(
   {
-    id: String,
-    otome_id: String,
     title: String,
-    lang: String,
     language: String,
     type: String,
     official: Boolean,

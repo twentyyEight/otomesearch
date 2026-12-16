@@ -1,12 +1,16 @@
 import mongoose from 'mongoose';
 
-const relationSchema = new mongoose.Schema(
+const { Schema } = mongoose;
+
+const relationSchema = new Schema(
   {
-    id: String,
-    relations: {
-      type: [{ id: String, relation: String, official: Boolean }, { _id: false }],
-      default: undefined
-    }
+    otome_id: Schema.Types.ObjectId,
+    relations: [{
+      id: Schema.Types.ObjectId,
+      relation: String,
+      official: Boolean
+    },
+    { _id: false }],
   },
   {
     collection: 'relations',

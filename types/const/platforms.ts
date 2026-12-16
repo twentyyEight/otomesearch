@@ -1,0 +1,32 @@
+export const platformIds = [
+    'win',
+    'lin',
+    'mac',
+    'web',
+    'ios',
+    'and',
+    'drc',
+    'sfc',
+    'gba',
+    'gbc',
+    'nds',
+    'swi',
+    'sw2',
+    'wii',
+    'n3d',
+    'pcf',
+    'psp',
+    'ps1',
+    'ps2',
+    'ps3',
+    'ps4',
+    'ps5',
+    'psv',
+    'sat',
+    'xbo',
+    'xxs',
+    'mob',
+    'oth'
+] as const
+
+export type PlatformId = (typeof platformIds)[number]

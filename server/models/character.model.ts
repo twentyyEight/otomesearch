@@ -1,16 +1,29 @@
 import mongoose from 'mongoose';
 
-const characterSchema = new mongoose.Schema(
+const { Schema } = mongoose;
+
+const characterSchema = new Schema(
   {
-    id: String,
     name: String,
+
     description: String,
+
     image: String,
+
     gender: String,
+
     sex: String,
-    traits: [String],
+
+    traits: [Schema.Types.ObjectId],
+
     seiyuu: [{ name: String, note: String }, { _id: false }],
-    otomes: [{ id: String, releases: [{ id: String, role: String }, { _id: false }] }, { _id: false }],
+
+    otomes: [{
+      id: Schema.Types.ObjectId,
+      role: String,
+      releases: [{ id: Schema.Types.ObjectId, role: String }, { _id: false }]
+    },
+    { _id: false }],
   },
   {
     collection: 'characters',

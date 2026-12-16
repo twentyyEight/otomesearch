@@ -2,7 +2,6 @@ import mongoose from 'mongoose';
 
 const traitSchema = new mongoose.Schema(
   {
-    id: String,
     name: String,
     description: String
   },

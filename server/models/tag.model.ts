@@ -1,11 +1,12 @@
 import mongoose from 'mongoose';
 
-const tagSchema = new mongoose.Schema(
+const { Schema } = mongoose;
+
+const tagSchema = new Schema(
   {
-    id: String,
     name: String,
     description: String,
-    otomes: [{ id: String, average: Number }, { _id: false }]
+    otomes: [{ id: Schema.Types.ObjectId }, { _id: false }]
   },
   {
     collection: 'tags',

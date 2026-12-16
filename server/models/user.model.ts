@@ -1,30 +1,26 @@
 import mongoose from 'mongoose';
 
-const userSchema = new mongoose.Schema(
+const { Schema } = mongoose;
+
+const userSchema = new Schema(
   {
     name: {
       type: String,
       required: true,
       trim: true
     },
+
     image: String,
+
     description: String,
+
     otomeList: {
-      type: [
-        {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: 'Otome'
-        }
-      ],
+      type: [{ type: Schema.Types.ObjectId, ref: 'Otome' }],
       default: []
     },
-    characterList: {
-      type: [
-        {
-          type: mongoose.Schema.Types.ObjectId,
-          ref: 'Character'
-        }
-      ],
+
+    characterList: { 
+      type: [{ type: Schema.Types.ObjectId, ref: 'Character' }],
       default: []
     }
   },

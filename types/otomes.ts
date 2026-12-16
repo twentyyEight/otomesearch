@@ -1,0 +1,14 @@
+interface OtomePreview {
+    readonly _id: string
+    image: string | null
+}
+
+interface Otome extends OtomePreview {
+    titles: { language: string; title: string }[]
+    description?: string
+    developers: string[],
+    original_language: import('./const/languages').LanguageId
+    votecount?: number
+    rating?: number
+    release_date?: number
+}
