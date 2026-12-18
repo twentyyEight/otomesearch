@@ -1,0 +1,8 @@
+@import "tailwindcss";
+
+@media (min-width: 1280px) {
+  body {
+    width: 1280px;
+    margin-inline: auto;
+  }
+}

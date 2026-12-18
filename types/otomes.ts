@@ -1,9 +1,9 @@
-interface OtomePreview {
+export interface OtomePreview {
     readonly _id: string
     image: string | null
 }
 
-interface Otome extends OtomePreview {
+export interface Otome extends OtomePreview {
     titles: { language: string; title: string }[]
     description?: string
     developers: string[],
