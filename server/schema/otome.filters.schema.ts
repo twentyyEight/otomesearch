@@ -6,9 +6,14 @@ export const otomeFiltersSchema = z.object({
     .int()
     .min(1)
     .max(68)
-    .optional(),
+    .default(1),
 
   sort: z.string({ error: 'Invalid type' })
-    .regex(/^(votecount|average|title|release_date) (asc|desc)$/, { error: 'Invalid format' })
-    .optional()
+    .regex(/^(votecount|rating|title|release_date) (asc|desc)$/, { error: 'Invalid format' })
+    .default("votecount desc"),
+
+  title: z.string({ error: 'Invalid type' })
+    .trim()
+    .min(1, { error: 'Invalid format' })
+    .default('')
 });

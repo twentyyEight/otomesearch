@@ -1,11 +1,11 @@
 import type { OtomePreview } from '../../../types/otomes.ts'
 
-export async function getOtomes(filters: Record<string, string | undefined>, signal?: AbortSignal): Promise<OtomePreview[]> {
+export async function getOtomes(filters: Record<string, string | null>, signal?: AbortSignal): Promise<OtomePreview[]> {
   
   const params = new URLSearchParams()
 
   for (const [key, value] of Object.entries(filters)) {
-    if (value !== undefined) {
+    if (value) {
       params.set(key, value)
     }
   }

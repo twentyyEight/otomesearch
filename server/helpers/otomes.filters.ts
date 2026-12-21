@@ -1,12 +1,23 @@
-export default function sortFilterConstructor(value: unknown): Record<string, 1 | -1> {
-
-    if (typeof value !== 'string') return { votecount: -1 };
-
-    const [path, order] = value.split(' ');
+export function titleFilterConstructor(title: string): Record<string, unknown> {
     
-    const direction = order === 'asc' ? 1 : order === 'desc' ? -1 : undefined;
+    if (!title) return {};
 
-    if (!path || direction === undefined) return { votecount: -1 };
+    const regex = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
-    return { [path]: direction };
+    return {
+        $or: [
+            {
+                title: {
+                    $regex: regex,
+                    $options: 'i'
+                }
+            },
+            {
+                'alternative_titles.title': {
+                    $regex: regex,
+                    $options: 'i'
+                }
+            }
+        ]
+    };
 }

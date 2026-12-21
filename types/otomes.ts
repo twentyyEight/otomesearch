@@ -4,7 +4,8 @@ export interface OtomePreview {
 }
 
 export interface Otome extends OtomePreview {
-    titles: { language: string; title: string }[]
+    title: string
+    alternative_titles: { language: string; title: string }[]
     description?: string
     developers: string[],
     original_language: import('./const/languages').LanguageId

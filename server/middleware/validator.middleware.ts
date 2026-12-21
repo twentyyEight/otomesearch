@@ -4,12 +4,12 @@ import type { ZodType } from 'zod';
 export function validate(schema: ZodType): RequestHandler {
 
   return (req: Request, res: Response, next: NextFunction): void => {
-    
+
     const result = schema.safeParse(req.query);
 
     if (!result.success) {
 
-      console.log(result.error.issues)
+      console.log(result.error.issues);
 
       const message = result.error.issues
         .map(issue => issue.message)
@@ -19,6 +19,7 @@ export function validate(schema: ZodType): RequestHandler {
       return;
     }
 
+    res.locals.filters = result.data;
     next();
   };
 }

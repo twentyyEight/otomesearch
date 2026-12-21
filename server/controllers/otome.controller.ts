@@ -2,17 +2,28 @@ import type { Request, Response } from 'express';
 import type { OtomePreview } from '../../types/otomes.ts';
 import Otome from '../models/otome.model.ts';
 import { getPublicImageUrl } from '../services/supabase.ts';
-import sortFilterConstructor from '../helpers/otomes.filters.ts';
-
+import {
+  titleFilterConstructor
+} from '../helpers/otomes.filters.ts';
 
 export async function getOtomes(req: Request, res: Response): Promise<void> {
 
+  type Path = 'title' | 'rating' | 'votecount' | 'release_date'
+  type Order = 'asc' | 'desc'
+
   try {
-    const page = Number(req.query.page) || 1;
-    const sort = sortFilterConstructor(req.query.sort)
-    
-    const documents = await Otome.find({}, { _id: 1, image: 1 })
-      .sort(sort)
+
+    const { page, sort, title } = res.locals.filters as {
+      page: number;
+      sort: string;
+      title: string;
+    };
+
+    const [path, order] = sort.split(' ') as [Path, Order]
+    const query = titleFilterConstructor(title)
+
+    const documents = await Otome.find(query, { _id: 1, image: 1 })
+      .sort({ [path]: order })
       .skip((page - 1) * 100)
       .limit(100)
       .lean();

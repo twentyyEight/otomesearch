@@ -2,7 +2,8 @@ import mongoose from 'mongoose';
 
 const otomeSchema = new mongoose.Schema(
   {
-    titles: [{ language: String, title: String }, { _id: false }],
+    title: String,
+    alternative_titles: [{ language: String, title: String }, { _id: false }],
     description: String,
     image: String,
     original_language: String,
