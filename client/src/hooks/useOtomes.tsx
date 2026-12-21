@@ -11,13 +11,14 @@ export function useOtomes() {
   const [error, setError] = useState<Error | null>(null)
 
   const page = searchParams.get("page") || "1";
+  const sort = searchParams.get("sort") || "votecount desc";
 
   useEffect(() => {
     const controller = new AbortController()
 
     async function fetchOtomes() {
       try {
-        const data = await getOtomes({ page }, controller.signal)
+        const data = await getOtomes({ page, sort }, controller.signal)
         setOtomes(data)
       } catch (reason: unknown) {
         if (!controller.signal.aborted) {
@@ -31,7 +32,7 @@ export function useOtomes() {
     void fetchOtomes()
 
     return () => controller.abort()
-  }, [page])
+  }, [page, sort])
 
   return { otomes, loading, error }
 }
