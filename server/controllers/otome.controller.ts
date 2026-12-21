@@ -6,21 +6,26 @@ import {
   titleFilterConstructor
 } from '../helpers/otomes.filters.ts';
 
-export async function getOtomes(req: Request, res: Response): Promise<void> {
+export async function getOtomes(_req: Request, res: Response): Promise<void> {
 
   type Path = 'title' | 'rating' | 'votecount' | 'release_date'
   type Order = 'asc' | 'desc'
 
   try {
 
-    const { page, sort, title } = res.locals.filters as {
-      page: number;
-      sort: string;
-      title: string;
+    const { page, sort, title, olang } = res.locals.filters as {
+      page: number
+      sort: string
+      title: string
+      olang: string
     };
 
     const [path, order] = sort.split(' ') as [Path, Order]
-    const query = titleFilterConstructor(title)
+
+    const query = {
+      ...(title ? titleFilterConstructor(title) : {}),
+      ...(olang ? { original_language: olang } : {})
+    };
 
     const documents = await Otome.find(query, { _id: 1, image: 1 })
       .sort({ [path]: order })

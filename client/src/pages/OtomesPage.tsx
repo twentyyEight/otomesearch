@@ -1,7 +1,7 @@
 import { Pagination } from '@mui/material'
 import { useSearchParams } from 'react-router-dom'
 import { useOtomes } from '../hooks/useOtomes.tsx'
-import OtomeTitleInput from '../components/OtomeTitleInput.tsx'
+import OtomesFiltersBase from '../components/OtomesFilters/Base.tsx'
 
 export default function OtomesPage() {
     const { otomes, loading, error } = useOtomes()
@@ -16,7 +16,7 @@ export default function OtomesPage() {
 
     return (
         <div className='flex'>
-            <OtomeTitleInput />
+            <OtomesFiltersBase />
 
             <div>
                 <div className='flex xl:justify-end'>
@@ -46,8 +46,8 @@ export default function OtomesPage() {
                     >
                         <option defaultChecked value="votecount desc">Most Popular</option>
                         <option value="votecount asc">Less Popular</option>
-                        <option value="average desc">Best Rating</option>
-                        <option value="average asc">Worst Rating</option>
+                        <option value="rating desc">Best Rating</option>
+                        <option value="rating asc">Worst Rating</option>
                         <option value="title asc">A-Z</option>
                         <option value="title desc">Z-A</option>
                         <option value="release_date desc">Newer</option>

@@ -13,13 +13,14 @@ export function useOtomes() {
   const page = searchParams.get("page");
   const sort = searchParams.get("sort");
   const title = searchParams.get("title");
+  const olang = searchParams.get("olang");
 
   useEffect(() => {
     const controller = new AbortController()
 
     async function fetchOtomes() {
       try {
-        const data = await getOtomes({ page, sort, title }, controller.signal)
+        const data = await getOtomes({ page, sort, title, olang }, controller.signal)
         setOtomes(data)
       } catch (reason: unknown) {
         if (!controller.signal.aborted) {
@@ -33,7 +34,7 @@ export function useOtomes() {
     void fetchOtomes()
 
     return () => controller.abort()
-  }, [page, sort, title])
+  }, [page, sort, title, olang])
 
   return { otomes, loading, error }
 }
