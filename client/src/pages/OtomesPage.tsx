@@ -4,7 +4,7 @@ import { useOtomes } from '../hooks/useOtomes.tsx'
 import OtomesFiltersBase from '../components/OtomesFilters/Base.tsx'
 
 export default function OtomesPage() {
-    const { otomes, loading, error } = useOtomes()
+    const { otomes, pages, loading, error } = useOtomes()
 
     const [searchParams, setSearchParams] = useSearchParams()
     const page = Number(searchParams.get('page')) || 1
@@ -22,7 +22,7 @@ export default function OtomesPage() {
                 <div className='flex xl:justify-end'>
 
                     <Pagination
-                        count={68}
+                        count={pages}
                         page={page}
                         shape="rounded"
                         siblingCount={0}

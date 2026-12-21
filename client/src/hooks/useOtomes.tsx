@@ -7,6 +7,7 @@ export function useOtomes() {
 
   const [searchParams] = useSearchParams();
   const [otomes, setOtomes] = useState<OtomePreview[]>([])
+  const [pages, setPages] = useState<number>(0)
   const [loading, setLoading] = useState<Boolean>(true)
   const [error, setError] = useState<Error | null>(null)
 
@@ -21,7 +22,8 @@ export function useOtomes() {
     async function fetchOtomes() {
       try {
         const data = await getOtomes({ page, sort, title, olang }, controller.signal)
-        setOtomes(data)
+        setOtomes(data.otomes)
+        setPages(data.pages)
       } catch (reason: unknown) {
         if (!controller.signal.aborted) {
           setError(reason instanceof Error ? reason : new Error(String(reason)))
@@ -36,5 +38,5 @@ export function useOtomes() {
     return () => controller.abort()
   }, [page, sort, title, olang])
 
-  return { otomes, loading, error }
+  return { otomes, pages, loading, error }
 }

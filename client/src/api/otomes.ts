@@ -1,7 +1,10 @@
 import type { OtomePreview } from '../../../types/otomes.ts'
 
-export async function getOtomes(filters: Record<string, string | null>, signal?: AbortSignal): Promise<OtomePreview[]> {
-  
+export async function getOtomes(
+  filters: Record<string, string | null>,
+  signal?: AbortSignal
+): Promise<{ otomes: OtomePreview[]; pages: number }> {
+
   const params = new URLSearchParams()
 
   for (const [key, value] of Object.entries(filters)) {
@@ -17,5 +20,5 @@ export async function getOtomes(filters: Record<string, string | null>, signal?:
     throw new Error('No se pudieron obtener los otomes.')
   }
 
-  return res.json() as Promise<OtomePreview[]>
+  return res.json() as Promise<{ otomes: OtomePreview[]; pages: number }>
 }

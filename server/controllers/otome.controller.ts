@@ -27,18 +27,25 @@ export async function getOtomes(_req: Request, res: Response): Promise<void> {
       ...(olang ? { original_language: olang } : {})
     };
 
-    const documents = await Otome.find(query, { _id: 1, image: 1 })
-      .sort({ [path]: order })
-      .skip((page - 1) * 100)
-      .limit(100)
-      .lean();
+    const [documents, total] = await Promise.all([
+      Otome.find(query, { _id: 1, image: 1 })
+        .sort({ [path]: order })
+        .skip((page - 1) * 100)
+        .limit(100)
+        .lean(),
+
+      Otome.countDocuments(query)
+    ]);
 
     const otomes: OtomePreview[] = documents.map(({ _id, image }) => ({
       _id: _id.toString(),
       image: image ? getPublicImageUrl('covers', image) : null
     }));
 
-    res.json(otomes);
+    res.json({
+      otomes,
+      pages: Math.ceil(total / 100)
+    });
 
   } catch (error) {
 
