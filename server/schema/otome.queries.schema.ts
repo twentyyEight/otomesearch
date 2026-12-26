@@ -3,7 +3,7 @@ import languages from '../../json/languages.json' with { type: 'json' };
 
 const languageIds = new Set(languages.map(language => language.id));
 
-export const otomeFiltersSchema = z.object({
+export const otomeQueriesSchema = z.object({
 
   page: z.coerce.number({ error: 'Invalid type' })
     .int()
@@ -25,5 +25,13 @@ export const otomeFiltersSchema = z.object({
     .min(2, { error: 'Invalid format' })
     .max(7, { error: 'Invalid format' })
     .refine(value => languageIds.has(value), { error: 'Invalid format' })
-    .optional()
+    .optional(),
+
+  tags: z
+    .string()
+    .regex(
+      /^g\d{1,4}( g\d{1,4})?$/,
+      "Formato inválido: use 'g1' o 'g1 g2', con 1 a 4 números por cada g"
+    )
+    .optional(),
 });

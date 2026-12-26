@@ -19,7 +19,7 @@ export function validate(schema: ZodType): RequestHandler {
       return;
     }
 
-    res.locals.filters = result.data;
+    res.locals.queries = result.data;
     next();
   };
 }

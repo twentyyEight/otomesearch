@@ -1,14 +1,21 @@
-import { Pagination } from '@mui/material'
 import { useSearchParams } from 'react-router-dom'
 import { useOtomes } from '../hooks/useOtomes.tsx'
 import OtomesFiltersBase from '../components/OtomesFilters/Base.tsx'
+import Pagination from '../components/Pagination.tsx'
 
 export default function OtomesPage() {
+    
     const { otomes, pages, loading, error } = useOtomes()
 
     const [searchParams, setSearchParams] = useSearchParams()
     const page = Number(searchParams.get('page')) || 1
     const sort = searchParams.get('sort') || 'votecount desc'
+
+    function setPage(value: number): void {
+        const nextParams = new URLSearchParams(searchParams)
+        nextParams.set('page', String(value))
+        setSearchParams(nextParams)
+    }
 
     if (loading) return <p>Cargando...</p>
 
@@ -21,19 +28,7 @@ export default function OtomesPage() {
             <div>
                 <div className='flex xl:justify-end'>
 
-                    <Pagination
-                        count={pages}
-                        page={page}
-                        shape="rounded"
-                        siblingCount={0}
-                        onChange={(_event, value) => {
-                            const nextParams = new URLSearchParams(searchParams)
-                            nextParams.set('page', String(value))
-                            setSearchParams(nextParams)
-                        }}
-                        variant="outlined"
-                        color="secondary"
-                    />
+                    <Pagination pages={pages} page={page} setPage={setPage} />
 
                     <select
                         value={sort}

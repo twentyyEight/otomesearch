@@ -1,0 +1,18 @@
+import type { Tag } from '../../../types/tags.ts'
+
+export default async function getTags(page = 1, selectedTags: Tag[] = [], signal?: AbortSignal): Promise<{ tags: Tag[]; pages: number }> {
+
+  const params = new URLSearchParams({ page: String(page) })
+
+  if (selectedTags.length > 0) {
+    params.set('tags', selectedTags.map((tag: Tag) => tag.id).join(' '))
+  }
+
+  const res = await fetch(`/api/tags?${params}`, { signal })
+
+  if (!res.ok) {
+    throw new Error('No se pudieron obtener los tags.')
+  }
+
+  return res.json() as Promise<{ tags: Tag[]; pages: number }>
+}

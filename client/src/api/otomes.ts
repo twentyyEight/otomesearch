@@ -5,6 +5,8 @@ export async function getOtomes(
   signal?: AbortSignal
 ): Promise<{ otomes: OtomePreview[]; pages: number }> {
 
+  console.log(filters)
+
   const params = new URLSearchParams()
 
   for (const [key, value] of Object.entries(filters)) {
