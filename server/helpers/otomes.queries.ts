@@ -1,6 +1,6 @@
 import { z } from "zod";
 import type { SortOrder } from "mongoose";
-import { otomeQueriesSchema } from "../schema/otome.queries.schema.ts";
+import { otomeQueriesSchema } from "../schemas/otome.queries.schema.ts";
 import Tag from '../models/tag.model.ts'
 import type { TagId } from '../../types/tags.ts'
 

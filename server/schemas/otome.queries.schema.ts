@@ -9,11 +9,11 @@ export const otomeQueriesSchema = z.object({
     .int()
     .min(1)
     .max(68)
-    .default(1),
+    .catch(1),
 
   sort: z.string({ error: 'Invalid type' })
     .regex(/^(votecount|rating|title|release_date) (asc|desc)$/, { error: 'Invalid format' })
-    .default("votecount desc"),
+    .catch("votecount desc"),
 
   title: z.string({ error: 'Invalid type' })
     .trim()

@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react'
-import getTags from '../api/tags'
+import { getTags } from '../api/tags'
 import type { Tag } from '../../../types/tags.ts'
 
 export function useTags(page: number = 1, selectedTags: Tag[] = []) {

@@ -1,5 +1,5 @@
 import type { Request, Response } from 'express'
-import type { Types } from 'mongoose'
+import { type Types, isObjectIdOrHexString } from 'mongoose'
 import TagModel from '../models/tag.model.ts'
 import type { Tag } from '../../types/tags.ts'
 
@@ -34,5 +34,33 @@ export async function getTags(req: Request, res: Response): Promise<void> {
             status: 500,
             message: 'No se pudieron obtener los tags.'
         })
+    }
+}
+
+export async function getTagById(req: Request, res: Response): Promise<void> {
+
+    try {
+        const id = req.params.id as string
+
+        const isId = isObjectIdOrHexString(id);
+
+        const filter = isId ? { _id: id } : { id };
+        const projection = isId ? { _id: 1, id: 1, name: 1, description: 1 } : { _id: 1, id: 1, name: 1 };
+
+        const document = await TagModel.findOne(filter, projection).lean<TagDocument>()
+
+        if (!document) {
+            res.status(404).json({ message: 'No existe el tag' })
+            return
+        }
+
+        const tag: Tag = { ...document, _id: document._id.toString() }
+
+        res.json(tag)
+
+    } catch (error) {
+        console.error('Error al obtener el tag:', error)
+
+        res.status(500).json({ message: 'No se pudieron obtener los tags.' })
     }
 }

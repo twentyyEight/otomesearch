@@ -1,6 +1,6 @@
 import type { Tag } from '../../../types/tags.ts'
 
-export default async function getTags(page = 1, selectedTags: Tag[] = [], signal?: AbortSignal): Promise<{ tags: Tag[]; pages: number }> {
+export async function getTags(page = 1, selectedTags: Tag[] = [], signal?: AbortSignal): Promise<{ tags: Tag[]; pages: number }> {
 
   const params = new URLSearchParams({ page: String(page) })
 
@@ -15,4 +15,15 @@ export default async function getTags(page = 1, selectedTags: Tag[] = [], signal
   }
 
   return res.json() as Promise<{ tags: Tag[]; pages: number }>
+}
+
+export async function getTagById(id: string, signal?: AbortSignal): Promise<Tag> {
+
+  const res = await fetch(`/api/tags/${id}`, { signal })
+
+  if (!res.ok) {
+    throw new Error('No se pudo obtener el tag.')
+  }
+
+  return res.json() as Promise<Tag>
 }

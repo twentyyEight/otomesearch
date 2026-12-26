@@ -1,10 +1,16 @@
-import { useState } from "react"
+import { useEffect, useState } from "react"
 import TagsModal from "./TagsModal"
 import type { Tag } from "../../../../types/tags"
+import { useSelectedTags } from "../../hooks/useSelectedTags"
 
 export default function TagsBase() {
 
+    const { tags, loading } = useSelectedTags()
     const [selectedTags, setSelectedTags] = useState<Tag[]>([])
+
+    useEffect(() => {
+        setSelectedTags(tags)
+    }, [tags])
 
     return (
         <>
@@ -12,7 +18,8 @@ export default function TagsBase() {
                 Tags
             </button>
             <div>
-                {selectedTags.length > 0 && (
+                {loading && <p>Loading tags...</p>}
+                {selectedTags.length > 0 && !loading && (
                     <ul className="space-y-2">
                         {selectedTags.map(({ id, name }) => (
                             <li key={id}>{name}</li>
