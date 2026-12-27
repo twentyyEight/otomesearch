@@ -1,6 +1,6 @@
 import { useSearchParams } from 'react-router-dom'
 import { useOtomes } from '../hooks/useOtomes.tsx'
-import OtomesFiltersBase from '../components/OtomesFilters/Base.tsx'
+import OtomesFiltersForm from '../components/OtomesFilters/OtomesFiltersForm.tsx'
 import Pagination from '../components/Pagination.tsx'
 
 export default function OtomesPage() {
@@ -23,7 +23,7 @@ export default function OtomesPage() {
 
     return (
         <div className='flex'>
-            <OtomesFiltersBase />
+            <OtomesFiltersForm />
 
             <div>
                 <div className='flex xl:justify-end'>
@@ -32,10 +32,9 @@ export default function OtomesPage() {
 
                     <select
                         value={sort}
-                        onChange={(event) => {
+                        onChange={(e) => {
                             const nextParams = new URLSearchParams(searchParams)
-                            nextParams.set('page', '1')
-                            nextParams.set('sort', event.target.value)
+                            nextParams.set('sort', e.target.value)
                             setSearchParams(nextParams)
                         }}
                     >
@@ -50,7 +49,7 @@ export default function OtomesPage() {
                     </select>
                 </div>
 
-                <div className="xl:columns-4 space-y-4">
+                <div className="grid xl:grid-cols-4 space-x-4">
                     {otomes.map(({ _id, image }) => (
                         image && <img key={_id} src={image} alt="" className="w-full rounded-lg" />
                     ))}

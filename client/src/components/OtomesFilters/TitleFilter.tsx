@@ -1,7 +1,7 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-export default function OtomeTitleInput({ param }: { param: string }) {
+export default function TitleFilter({ param }: { param: string }) {
 
     const [, setSearchParams] = useSearchParams()
     const [title, setTitle] = useState(param)

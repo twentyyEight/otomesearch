@@ -1,10 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
 import { type SubmitEvent } from 'react'
-import OtomeTitleInput from './OtomeTitleInput.tsx'
-import OriginalLanguagesOptions from './OriginalLanguagesOptions.tsx'
-import TagsBase from './TagsBase.tsx'
+import TitleFilter from './TitleFilter.tsx'
+import LanguagesFilter from './LanguagesFilter.tsx'
+import TagsFilter from './TagsFilter.tsx'
 
-export default function OtomesFiltersBase() {
+export default function OtomesFiltersForm() {
 
     const [searchParams, setSearchParams] = useSearchParams()
 
@@ -34,9 +34,10 @@ export default function OtomesFiltersBase() {
 
     return (
         <form onSubmit={handleSubmit}>
-            <OtomeTitleInput param={searchParams.get('title') || ''} />
-            <OriginalLanguagesOptions param={searchParams.get('olang') || ''} />
-            <TagsBase />
+            <TitleFilter param={searchParams.get('title') || ''} />
+            <LanguagesFilter param={searchParams.get('olang') || ''} name='olang' />
+            <TagsFilter />
+            <LanguagesFilter param={searchParams.get('alang') || ''} name='alang' />
             <button type="submit">Buscar</button>
         </form>
     )

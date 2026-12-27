@@ -3,7 +3,7 @@ import TagsModal from "./TagsModal"
 import type { Tag } from "../../../../types/tags"
 import { useSelectedTags } from "../../hooks/useSelectedTags"
 
-export default function TagsBase() {
+export default function TagsFilter() {
 
     const { tags, loading } = useSelectedTags()
     const [selectedTags, setSelectedTags] = useState<Tag[]>([])
@@ -22,7 +22,16 @@ export default function TagsBase() {
                 {selectedTags.length > 0 && !loading && (
                     <ul className="space-y-2">
                         {selectedTags.map(({ id, name }) => (
-                            <li key={id}>{name}</li>
+                            <li key={id}>
+                                <span>{name}</span>
+                                <button
+                                    type="button"
+                                    aria-label={`Eliminar ${name}`}
+                                    onClick={() => setSelectedTags(current => current.filter(tag => tag.id !== id))}
+                                >
+                                    X
+                                </button>
+                            </li>
                         ))}
                     </ul>
                 )}

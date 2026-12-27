@@ -1,7 +1,7 @@
 import languages from '../../../../json/languages.json'
 import { useEffect, useState } from 'react'
 
-export default function OriginalLanguagesOptions({ param }: { param: string }) {
+export default function LanguagesFilter({ param, name }: { param: string; name: string }) {
 
     const [language, setLanguage] = useState(param)
 
@@ -11,7 +11,7 @@ export default function OriginalLanguagesOptions({ param }: { param: string }) {
 
     return (
         <select
-            name="olang"
+            name={name}
             value={language}
             onChange={(e) => setLanguage(e.target.value)}
         >

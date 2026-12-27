@@ -27,8 +27,7 @@ export default function TagsModal({ selectedTags, setSelectedTags }: TagsModalPr
 
             if (checked) {
                 return current.some(({ id }: { id: TagId }) => id === tag.id)
-                    ? current
-                    : [...current, tag]
+                    ? current : [...current, tag]
             }
 
             return current.filter(({ id }) => id !== tag.id)
