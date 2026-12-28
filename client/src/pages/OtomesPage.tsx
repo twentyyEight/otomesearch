@@ -1,10 +1,10 @@
 import { useSearchParams } from 'react-router-dom'
 import { useOtomes } from '../hooks/useOtomes.tsx'
 import OtomesFiltersForm from '../components/OtomesFilters/OtomesFiltersForm.tsx'
-import Pagination from '../components/Pagination.tsx'
+import { Pagination } from '@mui/material';
 
 export default function OtomesPage() {
-    
+
     const { otomes, pages, loading, error } = useOtomes()
 
     const [searchParams, setSearchParams] = useSearchParams()
@@ -28,7 +28,18 @@ export default function OtomesPage() {
             <div>
                 <div className='flex xl:justify-end'>
 
-                    <Pagination pages={pages} page={page} setPage={setPage} />
+                    <Pagination
+                        count={pages}
+                        page={page}
+                        color='secondary'
+                        onChange={(_, value) => setPage(value)}
+                        siblingCount={1}
+                        boundaryCount={0}
+                        showFirstButton
+                        showLastButton
+                        hidePrevButton
+                        hideNextButton
+                    />
 
                     <select
                         value={sort}

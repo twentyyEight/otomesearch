@@ -16,9 +16,11 @@ export default function LanguagesFilter({ param, name }: { param: string; name: 
             onChange={(e) => setLanguage(e.target.value)}
         >
             <option value="">All</option>
-            {languages.map(({ id, label }) => (
-                <option key={id} value={id}>{label}</option>
-            ))}
+            {languages
+                .filter(({ olang }) => name !== 'olang' || olang !== false)
+                .map(({ id, label }) => (
+                    <option key={id} value={id}>{label}</option>
+                ))}
         </select>
     )
 }

@@ -6,7 +6,7 @@ function App() {
   return (
     <BrowserRouter>
       <Routes>
-        <Route path="/:page?" element={<OtomesPage />} />
+        <Route path="/" element={<OtomesPage />} />
       </Routes>
     </BrowserRouter>
   )

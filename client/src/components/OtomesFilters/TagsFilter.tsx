@@ -5,6 +5,8 @@ import { useSelectedTags } from "../../hooks/useSelectedTags"
 
 export default function TagsFilter() {
 
+    const [open, setOpen] = useState<boolean>(false)
+
     const { tags, loading } = useSelectedTags()
     const [selectedTags, setSelectedTags] = useState<Tag[]>([])
 
@@ -12,11 +14,10 @@ export default function TagsFilter() {
         setSelectedTags(tags)
     }, [tags])
 
+
     return (
         <>
-            <button type="button" className="btn btn-primary" data-bs-toggle="modal" data-bs-target="#tagsModal">
-                Tags
-            </button>
+            <button onClick={() => setOpen(true)}>Tags</button>
             <div>
                 {loading && <p>Loading tags...</p>}
                 {selectedTags.length > 0 && !loading && (
@@ -39,6 +40,8 @@ export default function TagsFilter() {
             <TagsModal
                 selectedTags={selectedTags}
                 setSelectedTags={setSelectedTags}
+                open={open}
+                close={() => setOpen(false)}
             />
         </>
     )
