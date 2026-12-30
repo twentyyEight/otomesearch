@@ -18,7 +18,7 @@ describe('Filtro para los tags', () => {
     });
 
     test('retorna los otomes de g14 y g33 en un mismo array', async () => {
-        const result = await tagsFilter('g14 g33');
+        const result = await tagsFilter('g14,g33');
 
         expect(result).toEqual({ id: { $in: [] }});
     });

@@ -1,13 +1,15 @@
 import { useEffect, useState } from 'react'
 import { useSearchParams } from 'react-router-dom'
 
-export default function TitleFilter({ param }: { param: string }) {
+export default function TitleFilter() {
 
-    const [, setSearchParams] = useSearchParams()
-    const [title, setTitle] = useState(param)
+    const [searchParams, setSearchParams] = useSearchParams()
+    const param = searchParams.get('title')
+
+    const [title, setTitle] = useState<string>('')
 
     useEffect(() => {
-        setTitle(param)
+        setTitle(param ? param : '')
     }, [param])
 
     function handleChange(value: string) {
@@ -29,8 +31,8 @@ export default function TitleFilter({ param }: { param: string }) {
             name="title"
             value={title}
             onChange={(e) => handleChange(e.target.value)}
-            placeholder="Buscar por título"
-            aria-label="Buscar por título"
+            placeholder="Search by title..."
+            aria-label="Search by Title"
         />
     )
 }

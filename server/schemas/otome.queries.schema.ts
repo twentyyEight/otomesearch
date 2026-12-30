@@ -22,16 +22,17 @@ export const otomeQueriesSchema = z.object({
 
   olang: z.string({ error: 'Invalid type' })
     .trim()
-    .min(2, { error: 'Invalid format' })
-    .max(7, { error: 'Invalid format' })
-    .refine(value => languageIds.has(value), { error: 'Invalid format' })
+    .refine(
+      value => value.split(/[+ ]/).every(id => languageIds.has(id)),
+      { error: 'Invalid format' }
+    )
     .optional(),
 
   tags: z
     .string()
     .regex(
-      /^g\d{1,4}( g\d{1,4})?$/,
-      "Formato inválido: use 'g1' o 'g1 g2', con 1 a 4 números por cada g"
+      /^g\d{1,4}(?:[,\s]+g\d{1,4})*$/,
+      "Formato inválido: use 'g1' o 'g1,g2', con 1 a 4 números por cada g"
     )
     .optional(),
 });

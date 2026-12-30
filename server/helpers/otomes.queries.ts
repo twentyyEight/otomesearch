@@ -6,7 +6,13 @@ import type { TagId } from '../../types/tags.ts'
 
 type OtomeQuery = z.infer<typeof otomeQueriesSchema>;
 
-export function titleFilter(title: string): Record<string, unknown> {
+function sortQuery(param: string): Record<string, SortOrder> {
+
+    const [path, order] = param.split(" ") as [string, SortOrder];
+    return { [path]: order };
+};
+
+function titleFilter(title: string): Record<string, unknown> {
 
     const regex = title.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
@@ -28,15 +34,9 @@ export function titleFilter(title: string): Record<string, unknown> {
     };
 }
 
-export function sortQuery(param: string): Record<string, SortOrder> {
-
-    const [path, order] = param.split(" ") as [string, SortOrder];
-    return { [path]: order };
-};
-
 export async function tagsFilter(param: string) {
 
-    const ids = param.trim().split(/\s+/) as TagId[] // string a array
+    const ids = param.trim().split(/[,\s]+/) as TagId[] // string a array
     const length: number = ids.length
 
     try {
@@ -72,7 +72,7 @@ export async function queryBuilder(queries: OtomeQuery) {
     const { title, olang, tags } = queries
     const filter = {
         ...title ? titleFilter(title) : {},
-        ...olang ? { original_language: olang } : {},
+        ...olang ? { original_language: {  $in: olang.split(' ') } } : {},
         ...(tags ? await tagsFilter(tags) : {})
     } as {
         title: string

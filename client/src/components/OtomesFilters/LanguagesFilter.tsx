@@ -1,26 +1,53 @@
-import languages from '../../../../json/languages.json'
+import json from '../../../../json/languages.json'
 import { useEffect, useState } from 'react'
+import Select from '@mui/material/Select';
+import Checkbox from '@mui/material/Checkbox';
+import { MenuItem } from '@mui/material';
+import OutlinedInput from '@mui/material/OutlinedInput';
+import FormControl from '@mui/material/FormControl';
+import InputLabel from '@mui/material/InputLabel';
+import type { SelectChangeEvent } from "@mui/material/Select"
 
-export default function LanguagesFilter({ param, name }: { param: string; name: string }) {
+export default function LanguagesFilter({ name }: { name: string }) {
 
-    const [language, setLanguage] = useState(param)
+    const [languages, setLanguages] = useState<string[]>([])
 
-    useEffect(() => {
-        setLanguage(param)
-    }, [param])
+    const handleChange = (e: SelectChangeEvent<string[]>) => {
+        const { value } = e.target
+        setLanguages(typeof value === 'string' ? value.split(',') : value)
+    }
 
     return (
-        <select
-            name={name}
-            value={language}
-            onChange={(e) => setLanguage(e.target.value)}
-        >
-            <option value="">All</option>
-            {languages
-                .filter(({ olang }) => name !== 'olang' || olang !== false)
-                .map(({ id, label }) => (
-                    <option key={id} value={id}>{label}</option>
+        <FormControl sx={{ width: 200 }}>
+            <InputLabel id="olang-label">Original Language</InputLabel>
+            <Select
+                multiple
+                name={name}
+                value={languages}
+                input={<OutlinedInput label="Original Language" />}
+                renderValue={(selected) =>
+                    <div className='flex space-x-2'>
+                        {selected.map((id) => (
+                            <img
+                                key={id}
+                                src={`/images/flags/${id}.png`}
+                                alt={id}
+                                width={24}
+                                height={24}
+                            />
+                        ))}
+                    </div>
+                }
+                onChange={handleChange}
+                inputProps={{ form: 'otomes-filters' }}
+            >
+                {json.map(({ id, label }) => (
+                    <MenuItem key={id} value={id}>
+                        <Checkbox checked={languages.includes(id)} />
+                        {label}
+                    </MenuItem>
                 ))}
-        </select>
+            </Select>
+        </FormControl>
     )
 }

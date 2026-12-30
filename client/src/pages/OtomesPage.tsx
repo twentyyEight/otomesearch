@@ -2,6 +2,11 @@ import { useSearchParams } from 'react-router-dom'
 import { useOtomes } from '../hooks/useOtomes.tsx'
 import OtomesFiltersForm from '../components/OtomesFilters/OtomesFiltersForm.tsx'
 import { Pagination } from '@mui/material';
+import Select from '@mui/material/Select';
+import InputLabel from '@mui/material/InputLabel';
+import MenuItem from '@mui/material/MenuItem';
+import FormControl from '@mui/material/FormControl';
+import Masonry from '@mui/lab/Masonry'
 
 export default function OtomesPage() {
 
@@ -27,7 +32,6 @@ export default function OtomesPage() {
 
             <div>
                 <div className='flex xl:justify-end'>
-
                     <Pagination
                         count={pages}
                         page={page}
@@ -41,30 +45,42 @@ export default function OtomesPage() {
                         hideNextButton
                     />
 
-                    <select
-                        value={sort}
-                        onChange={(e) => {
-                            const nextParams = new URLSearchParams(searchParams)
-                            nextParams.set('sort', e.target.value)
-                            setSearchParams(nextParams)
-                        }}
-                    >
-                        <option defaultChecked value="votecount desc">Most Popular</option>
-                        <option value="votecount asc">Less Popular</option>
-                        <option value="rating desc">Best Rating</option>
-                        <option value="rating asc">Worst Rating</option>
-                        <option value="title asc">A-Z</option>
-                        <option value="title desc">Z-A</option>
-                        <option value="release_date desc">Newer</option>
-                        <option value="release_date asc">Older</option>
-                    </select>
+                    <FormControl>
+                        <InputLabel id="sort-select-label">Sort</InputLabel>
+                        <Select
+                            labelId="sort-select-label"
+                            id="sort-select"
+                            value={sort}
+                            label="Sort"
+                            onChange={(e) => {
+                                const nextParams = new URLSearchParams(searchParams)
+                                nextParams.set('sort', e.target.value)
+                                setSearchParams(nextParams)
+                            }}
+                        >
+                            <MenuItem value="votecount desc">Most Popular</MenuItem>
+                            <MenuItem value="votecount asc">Less Popular</MenuItem>
+                            <MenuItem value="rating desc">Best Rating</MenuItem>
+                            <MenuItem value="rating asc">Worst Rating</MenuItem>
+                            <MenuItem value="title asc">A-Z</MenuItem>
+                            <MenuItem value="title desc">Z-A</MenuItem>
+                            <MenuItem value="release_date desc">Newer</MenuItem>
+                            <MenuItem value="release_date asc">Older</MenuItem>
+                        </Select>
+                    </FormControl>
                 </div>
 
-                <div className="grid xl:grid-cols-4 space-x-4">
+                {/* <div className="grid xl:grid-cols-4 space-x-4">
                     {otomes.map(({ _id, image }) => (
                         image && <img key={_id} src={image} alt="" className="w-full rounded-lg" />
                     ))}
-                </div>
+                </div> */}
+
+                <Masonry columns={{ xs: 1, sm: 2, lg: 4 }} spacing={2}>
+                    {otomes.map(({ _id, image }) => (
+                        image && <img key={_id} src={image} alt="" className="w-full rounded-lg" />
+                    ))}
+                </Masonry>
             </div>
         </div>
     )

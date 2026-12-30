@@ -19,7 +19,7 @@ export function useSelectedTags() {
 
         const controller = new AbortController();
 
-        const ids = param.split(/[\s+]+/).filter(Boolean)
+        const ids = param.split(/[,\s]+/).filter(Boolean)
 
         async function fetchTags() {
             try {

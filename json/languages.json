@@ -1,13 +1,11 @@
 ﻿[
     {
         "id":  "ar",
-        "label":  "Arabic",
-        "olang": false
+        "label":  "Arabic"
     },
     {
         "id":  "ca",
-        "label":  "Catalan",
-        "olang": false
+        "label":  "Catalan"
     },
     {
         "id":  "zh-Hans",
@@ -19,13 +17,11 @@
     },
     {
         "id":  "cs",
-        "label":  "Czech",
-        "olang": false
+        "label":  "Czech"
     },
     {
         "id":  "nl",
-        "label":  "Dutch",
-        "olang": false
+        "label":  "Dutch"
     },
     {
         "id":  "en",
@@ -45,13 +41,11 @@
     },
     {
         "id":  "hi",
-        "label":  "Hindi",
-        "olang": false
+        "label":  "Hindi"
     },
     {
         "id":  "hu",
-        "label":  "Hungarian",
-        "olang": false
+        "label":  "Hungarian"
     },
     {
         "id":  "id",
@@ -71,18 +65,15 @@
     },
     {
         "id":  "la",
-        "label":  "Latin",
-        "olang": false
+        "label":  "Latin"
     },
     {
         "id":  "mk",
-        "label":  "Macedonian",
-        "olang": false
+        "label":  "Macedonian"
     },
     {
         "id":  "ms",
-        "label":  "Malay",
-        "olang": false
+        "label":  "Malay"
     },
     {
         "id":  "no",
@@ -90,8 +81,7 @@
     },
     {
         "id":  "fa",
-        "label":  "Persian",
-        "olang": false
+        "label":  "Persian"
     },
     {
         "id":  "pl",
@@ -103,13 +93,11 @@
     },
     {
         "id":  "pt-pt",
-        "label":  "Portuguese (Portugal)",
-        "olang": false
+        "label":  "Portuguese (Portugal)"
     },
     {
         "id":  "ro",
-        "label":  "Romanian",
-        "olang": false
+        "label":  "Romanian"
     },
     {
         "id":  "ru",
@@ -121,8 +109,7 @@
     },
     {
         "id":  "sv",
-        "label":  "Swedish",
-        "olang": false
+        "label":  "Swedish"
     },
     {
         "id":  "ta",
@@ -134,8 +121,7 @@
     },
     {
         "id":  "tr",
-        "label":  "Turkish",
-        "olang": false
+        "label":  "Turkish"
     },
     {
         "id":  "uk",
