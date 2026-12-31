@@ -32,7 +32,7 @@ export default function TagsFilter() {
 
             <div>
                 {loading && <p>Loading tags...</p>}
-                {!loading && tags.length > 0 && selectedTags.map((tag) => (
+                {!loading && selectedTags.map((tag) => (
                     <Chip
                         label={tag.name}
                         onDelete={() => handleDelete(tag.id)}

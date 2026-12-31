@@ -6,11 +6,20 @@ import { MenuItem } from '@mui/material';
 import OutlinedInput from '@mui/material/OutlinedInput';
 import FormControl from '@mui/material/FormControl';
 import InputLabel from '@mui/material/InputLabel';
+import { useSearchParams } from 'react-router-dom'
+
 import type { SelectChangeEvent } from "@mui/material/Select"
 
 export default function LanguagesFilter({ name }: { name: string }) {
 
+    const [searchParams] = useSearchParams()
+    const param = searchParams.get(name)
+
     const [languages, setLanguages] = useState<string[]>([])
+
+    useEffect(() => {
+        setLanguages(param ? param.split(',') : [])
+    }, [param])
 
     const handleChange = (e: SelectChangeEvent<string[]>) => {
         const { value } = e.target

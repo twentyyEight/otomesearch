@@ -20,10 +20,12 @@ type TagsModalProps = {
 export default function TagsModal({ open, close, selectedTags, setSelectedTags }: TagsModalProps) {
 
     const [page, setPage] = useState<number>(1)
+    const [search, setSearch] = useState<string>('')
+    const [name, setName] = useState<string>('')
 
-    const { tags, pages, loading, error } = useTags(page, selectedTags)
+    const { tags, pages, loading, error } = useTags(page, selectedTags, name)
 
-    function handleChange(tag: Tag, checked: boolean): void {
+    function handleChangeTags(tag: Tag, checked: boolean): void {
 
         setSelectedTags(current => {
             if (checked) {
@@ -35,10 +37,13 @@ export default function TagsModal({ open, close, selectedTags, setSelectedTags }
         })
     }
 
-    console.log(selectedTags)
+    function handleNameSubmit(): void {
+        setName(search)
+        setPage(1)
+    }
 
     return (
-        <Dialog open={open} onClose={close} keepMounted disablePortal>
+        <Dialog open={open} onClose={close} keepMounted disablePortal sx={{ '& .MuiDialog-paper': { height: 700, width: 400 } }}>
 
             <div className='flex justify-between'>
                 <DialogTitle>Tags</DialogTitle>
@@ -51,12 +56,43 @@ export default function TagsModal({ open, close, selectedTags, setSelectedTags }
             </div>
 
             <DialogContent>
+
                 {loading && <p>Loading...</p>}
                 {error && <p>{error.message}</p>}
 
-
                 {!loading && !error && (
                     <>
+                        <div>
+                            <input
+                                type="search"
+                                name="name"
+                                placeholder='Search tag by name...'
+                                value={search}
+                                onChange={(e) => {
+
+                                    const { value } = e.target
+
+                                    setSearch(value)
+
+                                    if (value === '') {
+                                        setName('')
+                                        setPage(1)
+                                    }
+                                }}
+                                onKeyDown={(e) => {
+                                    if (e.key === 'Enter') {
+                                        e.preventDefault()
+                                        handleNameSubmit()
+                                    }
+                                }}
+                            />
+                            <button
+                                type='button'
+                                onClick={handleNameSubmit}
+                            >
+                                Search
+                            </button>
+                        </div>
                         <ul className='list-none'>
                             {tags.map((tag) => (
                                 <li key={tag._id} value={tag.id}>
@@ -65,7 +101,7 @@ export default function TagsModal({ open, close, selectedTags, setSelectedTags }
                                         color='secondary'
                                         value={tag.id}
                                         checked={selectedTags.some(selectedTag => selectedTag.id === tag.id)}
-                                        onChange={(e) => handleChange(tag, e.target.checked)}
+                                        onChange={(e) => handleChangeTags(tag, e.target.checked)}
                                     />
                                     {tag.name}
                                 </li>

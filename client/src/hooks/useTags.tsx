@@ -2,7 +2,7 @@ import { useEffect, useState } from 'react'
 import { getTags } from '../api/tags'
 import type { Tag } from '../../../types/tags.ts'
 
-export function useTags(page: number = 1, selectedTags: Tag[] = []) {
+export function useTags(page: number = 1, selectedTags: Tag[] = [], name = '') {
 
   const [tags, setTags] = useState<Tag[]>([])
   const [pages, setPages] = useState<number>(0)
@@ -17,7 +17,7 @@ export function useTags(page: number = 1, selectedTags: Tag[] = []) {
         setLoading(true)
         setError(null)
 
-        const data = await getTags(page, selectedTags, controller.signal)
+        const data = await getTags(page, selectedTags, controller.signal, name)
         setTags(data.tags)
         setPages(data.pages)
       } catch (reason: unknown) {
@@ -32,7 +32,7 @@ export function useTags(page: number = 1, selectedTags: Tag[] = []) {
     void fetchTags()
 
     return () => controller.abort()
-  }, [page])
+  }, [page, name])
 
   return { tags, pages, loading, error }
 }
